@@ -1,0 +1,23 @@
+{
+  "name": "motion-study-56b2315a-coffee-lifestyle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion replication study of a 12s vertical coffee-brand motion clip (motion id 56b2315a-852c-409f-9050-3de363328d94)",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render CoffeeLifestyle out/coffee-lifestyle.mp4",
+    "still": "remotion still CoffeeLifestyle out/still.png",
+    "build": "remotion render CoffeeLifestyle out/coffee-lifestyle.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}
