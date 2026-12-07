@@ -1,5 +1,7 @@
 # Coffee Lifestyle — 12s vertical motion study (Remotion)
 
+![poster](poster.jpg)
+
 A frame-accurate **Remotion** rebuild of a 12-second vertical brand clip, built as a reference
 implementation for a personal motion library. Everything is code — no video assets, no photos,
 no third-party brand graphics.
