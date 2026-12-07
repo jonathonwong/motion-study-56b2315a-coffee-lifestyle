@@ -122,14 +122,14 @@ export const FrapTrio: React.FC<{width?: number; style?: React.CSSProperties}> =
   width = 330,
   style,
 }) => {
-  const side = width * 0.62;
-  const main = width * 0.86;
+  const side = width * 0.58;
+  const main = width * 0.7;
   return (
     <div style={{position: 'relative', width, height: width * 1.62, ...style}}>
-      <div style={{position: 'absolute', left: -width * 0.05, top: width * 0.44, transform: 'rotate(-4deg)', filter: 'blur(2px)', opacity: 0.96}}>
+      <div style={{position: 'absolute', left: -width * 0.13, top: width * 0.5, transform: 'rotate(-4deg)', filter: 'blur(2px)', opacity: 0.96}}>
         <Frap d={DRINKS[0]} w={side} id="frap1" />
       </div>
-      <div style={{position: 'absolute', right: -width * 0.05, top: width * 0.44, transform: 'rotate(4deg)', filter: 'blur(2px)', opacity: 0.96}}>
+      <div style={{position: 'absolute', right: -width * 0.13, top: width * 0.5, transform: 'rotate(4deg)', filter: 'blur(2px)', opacity: 0.96}}>
         <Frap d={DRINKS[2]} w={side} id="frap3" />
       </div>
       <div style={{position: 'absolute', left: width * 0.5 - main / 2, top: 0}}>
