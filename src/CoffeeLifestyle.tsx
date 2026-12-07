@@ -175,7 +175,7 @@ const SceneExperience: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enter = spring({frame: frame - 6, fps, config: {damping: 180, mass: 0.75}, durationInFrames: 24});
-  const exit = interpolate(frame, [40, 50], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const exit = interpolate(frame, [46, 54], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
     <AbsoluteFill>
@@ -200,7 +200,7 @@ const SceneWasnt: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enter = spring({frame, fps, config: {damping: 200, mass: 0.7}, durationInFrames: 20});
-  const exit = interpolate(frame, [34, 46], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const exit = interpolate(frame, [24, 32], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
     <AbsoluteFill>
@@ -234,9 +234,9 @@ const SceneWasnt: React.FC = () => {
 const SceneFeeling: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const push = interpolate(frame, [0, 94], [1, 1.035]);
+  const push = interpolate(frame, [0, 68], [1, 1.03]);
   const enter = spring({frame, fps, config: {damping: 200, mass: 0.9}, durationInFrames: 26});
-  const fade = interpolate(frame, [82, 95], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const fade = interpolate(frame, [56, 68], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
     <AbsoluteFill style={{transform: `scale(${push})`}}>
@@ -334,22 +334,22 @@ export const CoffeeLifestyle: React.FC = () => {
       <Sequence from={58} durationInFrames={58} name="02-trio">
         <SceneTrio />
       </Sequence>
-      <Sequence from={110} durationInFrames={50} name="03-experience">
+      <Sequence from={118} durationInFrames={56} name="03-experience">
         <SceneExperience />
       </Sequence>
-      <Sequence from={154} durationInFrames={26} name="04-card-1">
-        <PhotoSwap kind="crowd" caption="Morning routines" dur={26} id="crowd" />
+      <Sequence from={174} durationInFrames={30} name="04-card-1">
+        <PhotoSwap kind="crowd" caption="Morning routines" dur={30} id="crowd" />
       </Sequence>
-      <Sequence from={178} durationInFrames={26} name="05-card-2">
-        <PhotoSwap kind="cafe" caption="cozy cafés" dur={26} id="cafe" />
+      <Sequence from={204} durationInFrames={30} name="05-card-2">
+        <PhotoSwap kind="cafe" caption="cozy cafés" dur={30} id="cafe" />
       </Sequence>
-      <Sequence from={202} durationInFrames={26} name="06-card-3">
-        <PhotoSwap kind="desk" caption="work sessions" dur={26} id="desk" />
+      <Sequence from={234} durationInFrames={30} name="06-card-3">
+        <PhotoSwap kind="desk" caption="work sessions" dur={30} id="desk" />
       </Sequence>
-      <Sequence from={226} durationInFrames={46} name="07-wasnt">
+      <Sequence from={258} durationInFrames={34} name="07-wasnt">
         <SceneWasnt />
       </Sequence>
-      <Sequence from={266} durationInFrames={95} name="08-feeling">
+      <Sequence from={292} durationInFrames={69} name="08-feeling">
         <SceneFeeling />
       </Sequence>
 
