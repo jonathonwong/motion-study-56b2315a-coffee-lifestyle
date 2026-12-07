@@ -58,10 +58,10 @@ export const Words: React.FC<{
     <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: align, alignItems: 'baseline', gap: `0 ${gap}px`, ...style}}>
       {words.map((w, i) => {
         const d = start + i * stagger;
-        const p = spring({frame: frame - d, fps, config: {damping: 200, mass: 0.4}, durationInFrames: 18});
-        const op = interpolate(frame - d, [0, 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-        const blur = interpolate(frame - d, [0, 10], [6, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-        const y = interpolate(p, [0, 1], [16, 0]);
+        const p = spring({frame: frame - d, fps, config: {damping: 14, mass: 0.55, stiffness: 180}, durationInFrames: 11});
+        const op = interpolate(frame - d, [0, 5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+        const blur = 0;
+        const y = interpolate(p, [0, 1], [22, 0]);
         return (
           <span
             key={i}
@@ -69,7 +69,7 @@ export const Words: React.FC<{
               display: 'inline-block',
               opacity: op,
               transform: `translateY(${y}px)`,
-              filter: `blur(${blur}px)`,
+              filter: blur ? `blur(${blur}px)` : undefined,
             }}
           >
             <Word {...(w.style || {})}>{w.text}</Word>

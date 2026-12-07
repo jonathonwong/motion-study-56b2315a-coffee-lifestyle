@@ -46,15 +46,16 @@ export const PhotoSwap: React.FC<{
 }> = ({kind, caption, dur, id}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const enter = spring({frame, fps, config: {damping: 180, mass: 0.7}, durationInFrames: 20});
-  const exit = interpolate(frame, [dur - 9, dur - 1], [0, 1], {
+  const enter = spring({frame, fps, config: {damping: 15, mass: 0.6, stiffness: 200}, durationInFrames: 9});
+  const exit = interpolate(frame, [dur - 3, dur - 1], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const y = interpolate(enter, [0, 1], [250, 0]) - exit * 210;
-  const opacity = interpolate(frame, [0, 8], [0, 1], {extrapolateRight: 'clamp'}) * (1 - exit * 1.15);
-  const scale = interpolate(enter, [0, 1], [0.94, 1]) * (1 - exit * 0.06);
+  const y = interpolate(enter, [0, 1], [330, 0]) - exit * 430;
+  const opacity = 1 - exit;
+  const scale = interpolate(enter, [0, 1], [0.9, 1]) * (1 - exit * 0.1);
   const rotX = interpolate(enter, [0, 1], [9, 0]);
+  const breathe = 1 + 0.075 * Math.min(1, frame / Math.max(1, dur));
 
   return (
     <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
@@ -77,7 +78,7 @@ export const PhotoSwap: React.FC<{
         style={{
           marginTop: 46,
           opacity,
-          transform: `translateY(${y}px) scale(${scale}) perspective(1200px) rotateX(${rotX}deg)`,
+          transform: `translateY(${y}px) scale(${scale * breathe}) perspective(1200px) rotateX(${rotX}deg)`,
         }}
       >
         <PhotoCard kind={kind} id={id} width={426} />

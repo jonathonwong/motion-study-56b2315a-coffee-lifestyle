@@ -20,15 +20,16 @@ const SceneOpen: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  const enter = spring({frame, fps, config: {damping: 200, mass: 0.65}, durationInFrames: 22});
+  const enter = spring({frame, fps, config: {damping: 16, mass: 0.6, stiffness: 190}, durationInFrames: 13});
   const out = interpolate(frame, [46, 64], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const cupY = interpolate(enter, [0, 1], [130, 0]) - out * 300;
+  const cupY = interpolate(enter, [0, 1], [300, 0]) - out * 420;
   const cupScale = interpolate(enter, [0, 1], [0.9, 1]) * (1 - out * 0.45);
   const cupRot = interpolate(enter, [0, 1], [4, 0]) - out * 6;
   const cupOpacity = interpolate(frame, [0, 8], [0, 1], {extrapolateRight: 'clamp'}) * (1 - out);
 
+  const pushA = interpolate(frame, [0, 66], [1, 1.045]);
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{transform: `scale(${pushA})`}}>
       <Ribbon
         progress={interpolate(frame, [10, 52], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
         style={{left: -34, top: -52}}
@@ -103,11 +104,12 @@ const SceneOpen: React.FC = () => {
 const SceneTrio: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const enter = spring({frame, fps, config: {damping: 190, mass: 0.8}, durationInFrames: 22});
+  const enter = spring({frame, fps, config: {damping: 16, mass: 0.75, stiffness: 180}, durationInFrames: 13});
   const exit = interpolate(frame, [46, 56], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
+  const pushB = interpolate(frame, [0, 58], [1.03, 1]);
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{transform: `scale(${pushB})`}}>
       <div
         style={{
           position: 'absolute',
@@ -174,7 +176,7 @@ const SceneTrio: React.FC = () => {
 const SceneExperience: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const enter = spring({frame: frame - 6, fps, config: {damping: 180, mass: 0.75}, durationInFrames: 24});
+  const enter = spring({frame: frame - 4, fps, config: {damping: 16, mass: 0.7, stiffness: 190}, durationInFrames: 13});
   const exit = interpolate(frame, [46, 54], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
@@ -199,7 +201,7 @@ const SceneExperience: React.FC = () => {
 const SceneWasnt: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const enter = spring({frame, fps, config: {damping: 200, mass: 0.7}, durationInFrames: 20});
+  const enter = spring({frame, fps, config: {damping: 16, mass: 0.7, stiffness: 190}, durationInFrames: 12});
   const exit = interpolate(frame, [34, 44], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
@@ -246,7 +248,7 @@ const SceneFeeling: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const push = interpolate(frame, [0, 56], [1, 1.03]);
-  const enter = spring({frame, fps, config: {damping: 200, mass: 0.9}, durationInFrames: 26});
+  const enter = spring({frame, fps, config: {damping: 16, mass: 0.8, stiffness: 180}, durationInFrames: 13});
   const fade = interpolate(frame, [46, 56], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
@@ -333,7 +335,7 @@ export const CoffeeLifestyle: React.FC = () => {
   const markScale = interpolate(frame, [0, 361], [1.06, 1.0]);
 
   return (
-    <AbsoluteFill style={{background: theme.bg.from}}>
+    <AbsoluteFill style={{background: theme.bg.from, overflow: 'hidden'}}>
       <FontFaces />
       <Backdrop markOpacity={markOpacity} markScale={markScale}>
         <SirenMark size={1180} color="#DED9CB" opacity={1} />
@@ -357,7 +359,7 @@ export const CoffeeLifestyle: React.FC = () => {
       <Sequence from={234} durationInFrames={30} name="06-card-3">
         <PhotoSwap kind="desk" caption="work sessions" dur={30} id="desk" />
       </Sequence>
-      <Sequence from={262} durationInFrames={44} name="07-wasnt">
+      <Sequence from={256} durationInFrames={48} name="07-wasnt">
         <SceneWasnt />
       </Sequence>
       <Sequence from={304} durationInFrames={57} name="08-feeling">
