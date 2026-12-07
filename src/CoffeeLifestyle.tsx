@@ -200,7 +200,7 @@ const SceneWasnt: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enter = spring({frame, fps, config: {damping: 200, mass: 0.7}, durationInFrames: 20});
-  const exit = interpolate(frame, [24, 32], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const exit = interpolate(frame, [34, 44], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
     <AbsoluteFill>
@@ -217,13 +217,24 @@ const SceneWasnt: React.FC = () => {
       </div>
       <Words
         frame={frame}
-        start={8}
+        start={1}
         stagger={3}
         gap={10}
-        style={{position: 'absolute', top: 470, left: 0, right: 0}}
+        style={{position: 'absolute', top: 392, left: 0, right: 0}}
         words={[
-          {text: "It", style: {size: 46, serif: true, italic: true}},
-          {text: "wasn't", style: {size: 46, serif: true, italic: true}},
+          {text: "It", style: {size: 42, serif: true, italic: true}},
+          {text: "wasn't", style: {size: 42, serif: true, italic: true}},
+        ]}
+      />
+      <Words
+        frame={frame}
+        start={6}
+        stagger={2}
+        gap={12}
+        style={{position: 'absolute', top: 452, left: 0, right: 0}}
+        words={[
+          {text: "about", style: {size: 62, serif: true, weight: 700}},
+          {text: "coffee", style: {size: 96, serif: true, italic: true}},
         ]}
       />
     </AbsoluteFill>
@@ -234,9 +245,9 @@ const SceneWasnt: React.FC = () => {
 const SceneFeeling: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const push = interpolate(frame, [0, 68], [1, 1.03]);
+  const push = interpolate(frame, [0, 56], [1, 1.03]);
   const enter = spring({frame, fps, config: {damping: 200, mass: 0.9}, durationInFrames: 26});
-  const fade = interpolate(frame, [56, 68], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const fade = interpolate(frame, [46, 56], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
     <AbsoluteFill style={{transform: `scale(${push})`}}>
@@ -346,10 +357,10 @@ export const CoffeeLifestyle: React.FC = () => {
       <Sequence from={234} durationInFrames={30} name="06-card-3">
         <PhotoSwap kind="desk" caption="work sessions" dur={30} id="desk" />
       </Sequence>
-      <Sequence from={258} durationInFrames={34} name="07-wasnt">
+      <Sequence from={262} durationInFrames={44} name="07-wasnt">
         <SceneWasnt />
       </Sequence>
-      <Sequence from={292} durationInFrames={69} name="08-feeling">
+      <Sequence from={304} durationInFrames={57} name="08-feeling">
         <SceneFeeling />
       </Sequence>
 
